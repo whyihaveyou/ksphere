@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ksphere"
+version = "0.3.0"
+description = "Structure-preserving integrators for Kuramoto oscillators on high-dimensional spheres and networks (JAX, CPU/GPU)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Zhongpu Qiu" }]
+requires-python = ">=3.9"
+dependencies = ["jax>=0.4.20", "numpy>=1.22", "scipy>=1.8"]
+keywords = ["Kuramoto", "synchronization", "geometric integration", "Lie-group methods", "networks", "JAX"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+cuda12 = ["jax[cuda12]>=0.4.20"]
+networkx = ["networkx>=2.6"]
+test = ["pytest>=7", "networkx>=2.6"]
+examples = ["matplotlib>=3.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
